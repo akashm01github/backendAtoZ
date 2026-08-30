@@ -1,48 +1,40 @@
 [
   {
-    "id": 1,
     "url": "https://flipkart.com",
     "title": "Flipkart - Online Shopping",
     "tags": ["shopping", "ecommerce", "india"]
   },
   {
-    "id": 2,
     "url": "https://amazon.com",
     "title": "Amazon",
     "tags": ["shopping", "ecommerce", "electronics"]
   },
   {
-    "id": 3,
     "url": "https://freecodecamp.org",
     "title": "FreeCodeCamp",
     "tags": ["coding", "learning", "free"]
   },
   {
-    "id": 4,
     "url": "https://developer.mozilla.org",
     "title": "MDN Web Docs",
     "tags": ["coding", "reference", "javascript"]
   },
   {
-    "id": 5,
     "url": "https://leetcode.com",
     "title": "LeetCode",
     "tags": ["coding", "practice", "interview"]
   },
   {
-    "id": 6,
     "url": "https://netflix.com",
     "title": "Netflix",
     "tags": ["entertainment", "movies", "streaming"]
   },
   {
-    "id": 7,
     "url": "https://news.ycombinator.com",
     "title": "Hacker News",
     "tags": ["news", "coding", "tech"]
   },
   {
-    "id": 8,
     "url": "https://spotify.com",
     "title": "Spotify",
     "tags": ["music", "entertainment", "streaming"]
