@@ -9,10 +9,20 @@ const bookMarks = [];
 
 
 app.get('/', (req, res) => {
+
+    const { tag } = req.query;
+
+    let result = bookMarks;
+
+    if (tag) {
+        result = bookMarks.filter((bookMark) => bookMark.tags.includes(tag));
+    }
+
+
     res.status(200).json({
-        message: "Fetched All BookMarks",
+        message: tag ? "Fetched BookMark with Tag" : "Fetched All BookMarks",
         totalCount: bookMarks.length,
-        bookMarks
+        bookMarks: result
     })
 })
 
@@ -78,7 +88,7 @@ app.patch('/api/bookmark/:id', (req, res) => {
 
 
 //! DELETE 
-app.delete('/api/bookmark/:id', (req,res)=>{
+app.delete('/api/bookmark/:id', (req, res) => {
     const { id } = req.params;
 
 
