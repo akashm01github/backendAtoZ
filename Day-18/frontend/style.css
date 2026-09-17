@@ -1,0 +1,291 @@
+:root {
+    --bg: #EAE2D6;
+    --accent: #60241E;
+    --accent-hover: #7a2f27;
+    --card: #ffffff;
+    --card-border: #d8cfc0;
+    --text: #2b2b2b;
+    --muted: #8a8a8a;
+    --overlay-bg: rgba(0, 0, 0, 0.45);
+    --form-bg: #ffffff;
+    --radius: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    color: var(--text);
+}
+
+main {
+    background-color: var(--bg);
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+
+.topContainer {
+    width: 100%;
+    max-width: 1000px;
+    padding: 12px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.topContainer h1 {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--accent);
+}
+
+.addBtn {
+    padding: 10px 18px;
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--accent);
+    color: white;
+    user-select: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.addBtn:hover {
+    background-color: var(--accent-hover);
+}
+
+.addBtn:active {
+    transform: scale(0.97);
+}
+
+/* ---------- Empty state ---------- */
+
+.emptyState {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 60px 20px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.emptyState i {
+    font-size: 42px;
+}
+
+.emptyState.hidden {
+    display: none;
+}
+
+/* ---------- Notes grid ---------- */
+
+.notesContainer {
+    width: 100%;
+    max-width: 1000px;
+    padding: 12px 4px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+/* Generic note card — apply the "note" class from JS when creating cards */
+.notesContainer .note {
+    background-color: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 120px;
+    word-break: break-word;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.notesContainer .note h3 {
+    font-size: 18px;
+    color: var(--accent);
+}
+
+.notesContainer .note p {
+    font-size: 14px;
+    color: var(--text);
+    flex: 1;
+    white-space: pre-wrap;
+}
+
+.updateCotainer {
+    /* background-color: red; */
+    display: flex;
+    justify-content: space-between;
+}
+
+.deleteBtn {
+    padding: 4px 15px;
+    font-size: 16px;
+    background-color: red;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    transition: cubic-bezier(0.19, 1, 0.22, 1) 0.3s;
+
+    &:active {
+        transform: scale(0.80);
+    }
+}
+
+.editBtn {
+    padding: 4px 15px;
+    font-size: 16px;
+    background-color: blue;
+    border: none;
+    color: white;
+    border-radius: 4px;
+
+    transition: cubic-bezier(0.19, 1, 0.22, 1) 0.3s;
+
+    &:active {
+        transform: scale(0.80);
+    }
+}
+
+
+/* ---------- Modal overlay ---------- */
+
+.overlay {
+    display: none;
+    background-color: var(--overlay-bg);
+    height: 100%;
+    width: 100%;
+    padding: 16px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+/* JS should toggle this class to open the modal, e.g. overlay.classList.add('active') */
+.overlay.active {
+    display: flex;
+}
+
+.formContainer {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    background-color: var(--form-bg);
+    border-radius: var(--radius);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    outline: none;
+    border: 1px solid #cfcfcf;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--accent);
+}
+
+textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.closeBtn {
+    position: absolute;
+    color: red;
+    top: 4px;
+    right: 4px;
+    cursor: pointer;
+    font-size: 22px;
+    transition: transform 0.2s cubic-bezier(0.19, 1, 0.22, 1), color 0.2s ease;
+}
+
+.closeBtn:active {
+    transform: scale(0.8);
+}
+
+.submitBtn {
+    padding: 10px;
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--accent);
+    color: white;
+    user-select: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.submitBtn:hover {
+    background-color: var(--accent-hover);
+}
+
+.submitBtn:active {
+    transform: scale(0.97);
+}
+
+/* ---------- Responsive breakpoints ---------- */
+
+@media (max-width: 600px) {
+    .topContainer {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .addBtn {
+        width: 100%;
+    }
+
+    .notesContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .formContainer {
+        padding: 20px;
+    }
+}
