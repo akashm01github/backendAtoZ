@@ -1,0 +1,11 @@
+REST API
+
+GET    /users       - List All Users.
+
+GET    /users/2     - GET THE USER WITH ID 2.
+
+POST   /users       - create new User.
+
+PATCH  /user/:id    - Edit the User.
+
+DELETE /user/id     - Edit the user with ID 1
