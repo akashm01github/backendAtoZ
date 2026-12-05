@@ -1,0 +1,11 @@
+🚩 NOTES APIS
+
+[🍉] GET : api/notes/
+[🍁] GET : api/notes/:id ( To fetch single note )
+
+[🚨] POST : /api/notes/
+
+[🍑] PATCH : /api/notes/:id
+
+[❤️] DELETE : /api/notes/:id 
+
